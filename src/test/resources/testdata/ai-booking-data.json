@@ -1,0 +1,12 @@
+{
+  "bookingTemplates": [
+    {"firstname": "Avery", "lastname": "Stone", "totalprice": 127, "depositpaid": true, "checkin": "2027-03-10", "checkout": "2027-03-13", "additionalneeds": "Breakfast"},
+    {"firstname": "Morgan", "lastname": "Lake", "totalprice": 254, "depositpaid": false, "checkin": "2027-04-04", "checkout": "2027-04-07", "additionalneeds": "Late checkout"}
+  ],
+  "negativeCases": {
+    "unknownBooking": 404,
+    "unauthorizedUpdate": 403,
+    "unauthorizedDelete": 403,
+    "malformedJson": 400
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "username": { "type": "css", "value": "input[name='username']" },
+  "password": { "type": "css", "value": "input[name='password']" },
+  "loginButton": { "type": "css", "value": "button[type='submit']" },
+  "pimLink": { "type": "css", "value": "a[href*='/pim/viewPimModule']" },
+  "addEmployeeLink": { "type": "xpath", "value": "//a[normalize-space()='Add Employee']" },
+  "employeeListLink": { "type": "xpath", "value": "//a[normalize-space()='Employee List']" },
+  "firstName": { "type": "css", "value": "input[name='firstName']" },
+  "lastName": { "type": "css", "value": "input[name='lastName']" },
+  "employeeId": { "type": "xpath", "value": "(//div[contains(@class,'oxd-input-group')][.//label[normalize-space()='Employee Id']]//input)[1]" },
+  "saveButton": { "type": "xpath", "value": "(//form//button[normalize-space()='Save'])[1]" },
+  "searchButton": { "type": "xpath", "value": "//button[normalize-space()='Search']" },
+  "resultSummary": { "type": "xpath", "value": "//span[contains(normalize-space(), 'Record Found') or contains(normalize-space(), 'Records Found') or normalize-space()='No Records Found']" },
+  "infoToastMessage": { "type": "css", "value": ".oxd-toast--info .oxd-text--toast-message" },
+  "employeeRows": { "type": "css", "value": ".oxd-table-body .oxd-table-card" },
+  "employeeCellRole": { "type": "role", "value": "cell" },
+  "updateConfirmation": { "type": "text", "value": "Successfully Updated" },
+  "deleteConfirmation": { "type": "text", "value": "Successfully Deleted" },
+  "editButton": { "type": "css", "value": "button:has(.bi-pencil-fill)" },
+  "deleteButton": { "type": "css", "value": "button:has(.bi-trash)" },
+  "confirmDelete": { "type": "xpath", "value": "//div[@role='dialog']//button[contains(normalize-space(), 'Yes, Delete')]" },
+  "loadingSpinner": { "type": "css", "value": ".oxd-loading-spinner" }
+}

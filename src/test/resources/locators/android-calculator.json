@@ -1,0 +1,19 @@
+{
+  "clearButton": { "type": "id", "value": "clr" },
+  "additionButton": { "type": "id", "value": "op_add" },
+  "subtractionButton": { "type": "id", "value": "op_sub" },
+  "multiplicationButton": { "type": "id", "value": "op_mul" },
+  "divisionButton": { "type": "id", "value": "op_div" },
+  "equalsButton": { "type": "id", "value": "eq" },
+  "result": { "type": "id", "value": "result_final" },
+  "digitButton": { "type": "id", "value": "digit_%s" },
+  "historyToggleButton": { "type": "id", "value": "history_toggle_button" },
+  "historyToggleButtonFilled": { "type": "id", "value": "history_toggle_button_filled" },
+  "historyRecyclerView": { "type": "id", "value": "history_recycler_view" },
+  "historyFormula": { "type": "id", "value": "history_formula" },
+  "moreOptions": { "type": "accessibilityId", "value": "More options" },
+  "clearHistoryMenu": { "type": "xpath", "value": "//*[@text='Clear history' or @text='Clear']" },
+  "confirmClearHistory": { "type": "xpath", "value": "//*[@text='CLEAR' or @text='Clear']" },
+  "cancelClearHistory": { "type": "xpath", "value": "//*[@text='CANCEL' or @text='Cancel' or @text='DISMISS' or @text='Dismiss']" },
+  "historyMenu": { "type": "xpath", "value": "//*[@text='History']" }
+}

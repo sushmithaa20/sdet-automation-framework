@@ -1,0 +1,10 @@
+{
+  "clearButton": { "type": "accessibilityId", "value": "clearButton" },
+  "plusButton": { "type": "accessibilityId", "value": "plusButton" },
+  "minusButton": { "type": "accessibilityId", "value": "minusButton" },
+  "multiplyButton": { "type": "accessibilityId", "value": "multiplyButton" },
+  "divideButton": { "type": "accessibilityId", "value": "divideButton" },
+  "equalButton": { "type": "accessibilityId", "value": "equalButton" },
+  "digitButton": { "type": "accessibilityId", "value": "num%sButton" },
+  "result": { "type": "accessibilityId", "value": "CalculatorResults" }
+}

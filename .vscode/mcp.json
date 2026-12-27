@@ -1,0 +1,9 @@
+{
+  "servers": {
+    "orangehrm-report-analysis": {
+      "type": "stdio",
+      "command": "sh",
+      "args": ["${workspaceFolder}/scripts/start-report-mcp.sh"]
+    }
+  }
+}

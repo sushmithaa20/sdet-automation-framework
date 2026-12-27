@@ -1,0 +1,6 @@
+{
+  "editor": { "type": "className", "value": "Edit" },
+  "editorNameFallback": { "type": "name", "value": "Text editor" },
+  "richEditorFallback": { "type": "className", "value": "RichEditBox" },
+  "fileNameInput": { "type": "xpath", "value": "//*[@Name='File name:' or @AutomationId='1001']" }
+}
