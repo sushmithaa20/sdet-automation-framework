@@ -1,0 +1,7 @@
+REPORT_EMAIL_ENABLED=false
+REPORT_SMTP_HOST=smtp.example.com
+REPORT_SMTP_PORT=587
+REPORT_SMTP_USERNAME=your-email@example.com
+REPORT_SMTP_PASSWORD=YOUR_APP_PASSWORD
+REPORT_EMAIL_FROM=your-email@example.com
+REPORT_EMAIL_TO=recipient@example.com

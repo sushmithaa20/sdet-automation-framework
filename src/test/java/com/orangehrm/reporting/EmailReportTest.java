@@ -2,6 +2,7 @@ package com.orangehrm.reporting;
 
 import jakarta.mail.internet.MimeMultipart;
 import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.List;
 import java.util.Map;
 import org.junit.Rule;
@@ -37,12 +38,43 @@ public class EmailReportTest {
     }
 
     @Test
-    public void requiresConfigurationOnlyWhenEmailIsEnabled() {
-        EmailReport.sendIfEnabled(Map.of(), temporaryFolder.getRoot().toPath());
+    public void requiresConfigurationOnlyWhenEmailIsEnabled() throws Exception {
+        Path propertiesFile = temporaryFolder.newFile("email.properties").toPath();
+        EmailReport.sendIfEnabled(Map.of(), temporaryFolder.getRoot().toPath(),
+                propertiesFile);
         var failure = assertThrows(IllegalArgumentException.class, () ->
                 EmailReport.sendIfEnabled(Map.of("REPORT_EMAIL_ENABLED", "true"),
-                        temporaryFolder.getRoot().toPath()));
+                        temporaryFolder.getRoot().toPath(), propertiesFile));
         assertTrue(failure.getMessage().contains("REPORT_SMTP_PORT"));
+    }
+
+    @Test
+    public void loadsEmailPropertiesAndLetsEnvironmentOverrideThem() throws Exception {
+        Path propertiesFile = temporaryFolder.newFile("email.properties").toPath();
+        Files.writeString(propertiesFile, """
+                REPORT_EMAIL_ENABLED=true
+                REPORT_SMTP_HOST=smtp.properties.test
+                REPORT_SMTP_PORT=587
+                REPORT_SMTP_USERNAME=user
+                REPORT_SMTP_PASSWORD=secret
+                REPORT_EMAIL_FROM=sender@example.test
+                REPORT_EMAIL_TO=recipient@example.test
+                """);
+
+        Map<String, String> values = EmailReport.configuration(
+                Map.of("REPORT_SMTP_HOST", "smtp.environment.test"), propertiesFile);
+
+        assertEquals("smtp.environment.test", values.get("REPORT_SMTP_HOST"));
+        assertEquals("587", values.get("REPORT_SMTP_PORT"));
+        assertEquals("recipient@example.test", values.get("REPORT_EMAIL_TO"));
+    }
+
+    @Test
+    public void loadsEmailPropertiesFromTheTestClasspath() {
+        Map<String, String> values = EmailReport.configuration(
+                Map.of("REPORT_EMAIL_TO", "recipient@example.test"), "/properties/email.properties");
+
+        assertEquals("recipient@example.test", values.get("REPORT_EMAIL_TO"));
     }
 
     @Test

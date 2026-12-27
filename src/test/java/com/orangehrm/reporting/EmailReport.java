@@ -11,7 +11,10 @@ import jakarta.mail.internet.MimeBodyPart;
 import jakarta.mail.internet.MimeMessage;
 import jakarta.mail.internet.MimeMultipart;
 import java.io.IOException;
+import java.io.InputStream;
+import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Properties;
@@ -19,17 +22,32 @@ import javax.xml.parsers.ParserConfigurationException;
 import org.xml.sax.SAXException;
 
 final class EmailReport {
+    private static final String DEFAULT_PROPERTIES_RESOURCE = "/properties/email.properties";
+
     private EmailReport() {}
 
     static void sendIfEnabled(Map<String, String> env, Path reportDirectory) {
-        String enabled = env.getOrDefault("REPORT_EMAIL_ENABLED", "false");
+        sendIfEnabled(env, reportDirectory, DEFAULT_PROPERTIES_RESOURCE);
+    }
+
+    static void sendIfEnabled(Map<String, String> env, Path reportDirectory, String propertiesResource) {
+        sendIfEnabledWithConfiguration(env, reportDirectory, configuration(env, propertiesResource));
+    }
+
+    static void sendIfEnabled(Map<String, String> env, Path reportDirectory, Path propertiesFile) {
+        sendIfEnabledWithConfiguration(env, reportDirectory, configuration(env, propertiesFile));
+    }
+
+    private static void sendIfEnabledWithConfiguration(Map<String, String> env, Path reportDirectory,
+            Map<String, String> configValues) {
+        String enabled = configValues.getOrDefault("REPORT_EMAIL_ENABLED", "false");
         if ("false".equalsIgnoreCase(enabled)) {
             return;
         }
         if (!"true".equalsIgnoreCase(enabled)) {
             throw new IllegalArgumentException("REPORT_EMAIL_ENABLED must be true or false");
         }
-        Config config = Config.from(env);
+        Config config = Config.from(configValues);
         try {
             ReportEvidence.Summary summary = ReportEvidence.read(reportDirectory.resolve("output.xml"));
             Transport.send(message(config, summary, reportDirectory));
@@ -37,6 +55,36 @@ final class EmailReport {
         } catch (MessagingException | IOException | ParserConfigurationException | SAXException e) {
             throw new IllegalStateException("Could not send Robot report email; reports remain in " + reportDirectory, e);
         }
+    }
+
+    static Map<String, String> configuration(Map<String, String> env, String propertiesResource) {
+        Map<String, String> values = new HashMap<>();
+        try (InputStream input = EmailReport.class.getResourceAsStream(propertiesResource)) {
+            if (input != null) {
+                Properties properties = new Properties();
+                properties.load(input);
+                properties.forEach((key, value) -> values.put(key.toString(), value.toString()));
+            }
+        } catch (IOException e) {
+            throw new IllegalStateException("Could not read email properties resource: " + propertiesResource, e);
+        }
+        values.putAll(env);
+        return Map.copyOf(values);
+    }
+
+    static Map<String, String> configuration(Map<String, String> env, Path propertiesFile) {
+        Map<String, String> values = new HashMap<>();
+        if (Files.isRegularFile(propertiesFile)) {
+            Properties properties = new Properties();
+            try (InputStream input = Files.newInputStream(propertiesFile)) {
+                properties.load(input);
+            } catch (IOException e) {
+                throw new IllegalStateException("Could not read email properties file: " + propertiesFile, e);
+            }
+            properties.forEach((key, value) -> values.put(key.toString(), value.toString()));
+        }
+        values.putAll(env);
+        return Map.copyOf(values);
     }
 
     static MimeMessage message(Config config, ReportEvidence.Summary counts, Path reportDirectory)

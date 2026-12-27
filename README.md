@@ -97,7 +97,9 @@ The latest copies in `target/robot/` and `target/cucumber-report.*` are still re
 
 ### Optional email report
 
-Email is disabled by default. To send a summary after each Cucumber run, configure an authenticated SMTP service that supports STARTTLS and hostname-verified TLS. Set these environment variables in the execution environment; never commit credentials:
+Email is disabled by default. To send a summary after each Cucumber run, copy `src/test/resources/properties/email.properties.example` to `src/test/resources/properties/email.properties`, fill in your authenticated SMTP settings, and keep `email.properties` uncommitted. The local `email.properties` file is ignored by Git. Environment variables override values from that file.
+
+The properties file uses these keys:
 
 | Variable | Meaning |
 |---|---|
@@ -108,7 +110,7 @@ Email is disabled by default. To send a summary after each Cucumber run, configu
 | `REPORT_EMAIL_FROM` | Sender email address. |
 | `REPORT_EMAIL_TO` | Comma-separated recipient addresses. |
 
-Run `mvn test` normally after configuring them. The HTML email contains **Cucumber scenario** pass/fail/skip counts and attaches `report.html` and `log.html`. JUnit unit tests are not included in these counts. A report is sent after the Cucumber run even if a scenario fails; a compilation error or failure before the Cucumber run starts cannot trigger it. Email errors are reported explicitly and the generated report remains on disk. Attachments may include test data and other sensitive information; send only to approved recipients.
+Run `mvn test` normally after configuring the file. The HTML email contains **Cucumber scenario** pass/fail/skip counts and attaches `report.html` and `log.html`. JUnit unit tests are not included in these counts. A report is sent after the Cucumber run even if a scenario fails; a compilation error or failure before the Cucumber run starts cannot trigger it. Email errors are reported explicitly and the generated report remains on disk. Attachments may include test data and other sensitive information; send only to approved recipients.
 
 ### MCP failure analysis in VS Code
 
